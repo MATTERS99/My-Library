@@ -13,11 +13,14 @@ article{
     border: 1px solid black;
     width: 15vw;
     padding: 5vw;
-}
 
+}
+.Add{
+    padding: 5vw;
+}
 .My_Books{
 
     display: flex;
     gap:15px;
-    padding: 5vw;
+    
 }
