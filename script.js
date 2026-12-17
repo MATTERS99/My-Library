@@ -2,6 +2,7 @@
 const par = document.querySelector("main");
 const par1 = document.querySelector(".My_Books")
 function Book(author, title, no, status1) {
+    this.id = crypto.randomUUID();
     this.author = author;
     this.title = title;
     this.no = no;
@@ -51,10 +52,14 @@ function display(L) {
     document.querySelector("#form").reset();
     L.forEach(element => {
         const disp1 = document.createElement("article");
+        disp1.dataset.id = element.id;
         const disp2 = document.createElement("div")
         const disp3 = document.createElement("div")
         const disp4 = document.createElement("div")
         const disp5 = document.createElement("div")
+        const disp6 = document.createElement("button")
+        disp6.classList.add("remove")
+        disp6.textContent = "Remove"
         disp2.textContent = `${element["title"]}`
         disp3.textContent = `Author: ${element["author"]}`
         disp4.textContent = `${element["no"]} pages`
@@ -63,9 +68,24 @@ function display(L) {
         disp1.appendChild(disp3)
         disp1.appendChild(disp4)
         disp1.appendChild(disp5)
+        disp1.appendChild(disp6)
         par1.appendChild(disp1)
 
     });
+
+    const removeb = document.querySelectorAll(".remove")
+    Array.from(removeb).forEach(element => {
+        element.addEventListener("click", () => {
+            const id = element.parentElement.dataset.id;
+            const index = L.findIndex(book => book.id === id);
+            L.splice(index, 1);
+            display(L);
+
+        })
+    })
+
+
+
 
 
 }
