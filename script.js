@@ -58,17 +58,29 @@ function display(L) {
         const disp4 = document.createElement("div")
         const disp5 = document.createElement("div")
         const disp6 = document.createElement("button")
+        const disp7 = document.createElement("button")
+
+
         disp6.classList.add("remove")
         disp6.textContent = "Remove"
+        disp7.classList.add("toggle")
+
         disp2.textContent = `${element["title"]}`
         disp3.textContent = `Author: ${element["author"]}`
         disp4.textContent = `${element["no"]} pages`
         disp5.textContent = `${element["status1"]}`
+        if (disp5.textContent === "Read") {
+            disp7.textContent = "Mark as unread"
+        } else {
+            disp7.textContent = "Mark as read"
+        }
+
         disp1.appendChild(disp2)
         disp1.appendChild(disp3)
         disp1.appendChild(disp4)
         disp1.appendChild(disp5)
         disp1.appendChild(disp6)
+        disp1.insertBefore(disp7, disp6)
         par1.appendChild(disp1)
 
     });
@@ -83,7 +95,26 @@ function display(L) {
 
         })
     })
+    const toggle1 = document.querySelectorAll(".toggle")
+    Array.from(toggle1).forEach(element => {
+        element.addEventListener("click", () => {
+            const id = element.parentElement.dataset.id;
+            let result=L.find(item => item.id === id)
 
+            if (result.status1 === "Read") {
+                result.status1 = "Not Read"
+
+            }
+            else {
+                result.status1 = "Read"
+
+            }
+            display(L)
+        }
+            )
+})
+    
+    
 
 
 
