@@ -1,26 +1,138 @@
 *{
     margin: 0;
     padding: 0;
-    
+}
+:root{
+    --Main-color:#244636;
+    --bg1-color:#f5f0e6;
+    --bg2-color:#fffdf7;
+    --cont-color:#69483d;
+    --cont1-color:#fff4e4;
+    --cont2-color:#e8d8c5;
+    --button2-color:#f0e2cc;
+    --button3-color:rgba(45, 25, 20, 0.28);
+    --button2-font-color:#69483d;
+    --button3-font-color:#ffe6d9;
+    --cont-border-color:#c9a46a;
+    --border: #E6DECF;
+    --form-text-color:#77766b;
+    --article-head-size: clamp(1.1rem, 1.08vw, 1.5rem); 
+    --main1-head-size:clamp(1.3rem, 1.25vw, 1.6rem); 
+    --main2-head-size:clamp(1.8rem, 2.5vw, 2.2rem);
+}
+body{
+    background-color: var(--bg1-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+button{
+    appearance: none;
+    border-radius: 10px;
+    border:none;
+    padding: 9px 13px;
+}
+h1,
+h2
+{
+    color: var(--Main-color);
 }
 main{
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: 12vh;
+    gap: 60px;
 }
-article{
-    /* background-color: blueviolet; */
-    border: 1px solid black;
-    width: 15vw;
-    padding: 5vw;
-
+input,
+form,
+.main2{
+    border: 1px solid var(--border);
+    border-radius: 10px;
 }
-.Add{
-    padding: 5vw;
+.main2,
+form,
+input{
+    background-color: var(--bg2-color);
+}
+.main2{
+    padding: 25px;
 }
 .My_Books{
-
-    display: flex;
+    display: grid;
     gap:15px;
-    
+    grid-template-columns: minmax(0,220px) minmax(0,220px) minmax(0,220px);
+}
+h1{
+    font-size: var(--main2-head-size);
+}
+h2{
+    font-size: var(--main1-head-size);
+}
+article{
+    background-color: var(--cont-color);
+    border: none;
+    border-left: 8px solid rgb(201, 164, 106);
+    border-radius: 10px;
+    box-sizing: border-box;
+    height: 250px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+}
+article :nth-child(5){
+    background-color: var(--button2-color);
+    color: var(--button2-font-color);
+    font-weight: bold;
+}
+article :last-child{
+    color: var(--button3-font-color);
+    background-color: var(--button3-color);
+    font-weight: bold;
+}
+article div{
+    color: var(--cont2-color);
+}
+article > *{
+    font-size: 1.2rem;
+}
+article :nth-child(1){
+    color: var(--cont1-color);
+    font-size: var(--article-head-size);
+}
+label,
+form button{
+    color:var(--form-text-color);
+    font-size:1.2rem;
+}
+form button{
+    background-color: var(--Main-color);
+    color: var(--cont1-color);
+}
+input{
+    height:30px;
+    border-radius: 10px;
+    width:100%;
+}
+input[type="checkbox"]{
+    width: 15px;
+}
+fieldset{
+    border: none;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap:15px;
+}
+fieldset >div{
+    display: flex;
+    flex-direction: column;
+}
+fieldset >div:nth-child(5){
+    display:flex;
+    flex-direction: row;
+    gap:10px;
+    align-items: center;
 }
