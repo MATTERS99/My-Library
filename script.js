@@ -64,28 +64,30 @@ function display(L) {
         disp1.insertBefore(disp7, disp6)
         par1.appendChild(disp1)
     });
-    const removeb = document.querySelectorAll(".remove")
-    Array.from(removeb).forEach(element => {
-        element.addEventListener("click", () => {
-            const id = element.parentElement.dataset.id;
-            const index = L.findIndex(book => book.id === id);
-            L.splice(index, 1);
-            display(L);
-        })
-    })
-    const toggle1 = document.querySelectorAll(".toggle")
-    Array.from(toggle1).forEach(element => {
-        element.addEventListener("click", () => {
-            const id = element.parentElement.dataset.id;
-            let result=L.find(item => item.id === id)
-            if (result.status1 === "Read") {
-                result.status1 = "Not Read"
-            }
-            else {
-                result.status1 = "Read"
-            }
-            display(L)
-        }
-            )
-})
 }
+par1.addEventListener("click", (event) => {       //event delegation
+    if (event.target.classList.contains("remove")) {
+        const id = event.target.parentElement.dataset.id;
+        const index = L.findIndex(book => book.id === id);
+        L.splice(index, 1);
+        display(L);
+    }
+
+    if (event.target.classList.contains("toggle")) {
+
+        const id = event.target.parentElement.dataset.id;
+        const result = L.find(item => item.id === id);
+
+        result.toggle();
+
+
+        display(L);
+    }
+});
+Book.prototype.toggle = function () {
+    if (this.status1 === "Read") {
+        this.status1 = "Not Read";
+    } else {
+        this.status1 = "Read";
+    }
+};
